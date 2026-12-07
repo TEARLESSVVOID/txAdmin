@@ -111,11 +111,11 @@ export default function BanTemplatesInputDialog({
                             <DialogTitle>{reasonData ? '编辑' : '添加'}模板</DialogTitle>
                         </DialogHeader>
                         <div className="grid grid-cols-6 items-center gap-4">
-                            <Label htmlFor="banReason" className="col-span-6 sm:col-auto">
+                            <Label htmlFor="banTemplateReason" className="col-span-6 sm:col-auto">
                                 原因
                             </Label>
                             <AutosizeTextarea
-                                id="reason"
+                                id="banTemplateReason"
                                 placeholder="封禁原因、违反的规则等。"
                                 className="col-span-full sm:col-span-5"
                                 defaultValue={initialReason}
@@ -134,7 +134,7 @@ export default function BanTemplatesInputDialog({
                             />
                         </div>
                         <div className="grid grid-cols-6 items-center gap-4">
-                            <Label htmlFor="durationSelect" className="col-span-6 sm:col-auto">
+                            <Label htmlFor="banTemplateDuration" className="col-span-6 sm:col-auto">
                                 时长
                             </Label>
                             <div className="col-span-full sm:col-span-5 space-y-1">
@@ -142,7 +142,7 @@ export default function BanTemplatesInputDialog({
                                     onValueChange={setSelectedDuration}
                                     defaultValue={selectedDuration}
                                 >
-                                    <SelectTrigger id="durationSelect" className="tracking-wide">
+                                    <SelectTrigger id="banTemplateDuration" className="tracking-wide">
                                         <SelectValue placeholder="选择时长" />
                                     </SelectTrigger>
                                     <SelectContent className="tracking-wide">
