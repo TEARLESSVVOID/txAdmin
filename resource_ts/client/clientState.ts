@@ -4,7 +4,7 @@ export { RESOURCE_NAME, MENU_ENABLED } from '../shared/sharedState';
 //NOTE: same logic as the client branch of resource/shared.lua
 const envName = GetGameName();
 if (envName !== 'fivem' && envName !== 'redm') {
-    throw new Error(`Unknown game name: ${envName}`);
+    throw new Error(`未知的游戏名称：${envName}`);
 }
 let isFivemGen8 = false;
 let isFivemGen9 = false;

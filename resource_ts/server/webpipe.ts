@@ -3,7 +3,7 @@ import { IS_FIVEM_GEN9, LUACOMHOST, LUACOMTOKEN, RESOURCE_NAME } from './serverS
 //Handle disabled latent events
 const useLatentEvents = !!GetConvarBool('sv_enableNetEventReassembly', true);
 if (!useLatentEvents) {
-    console.warn('^5[txAdmin]^3 Latent events are disabled. If the in-game menu fails to load, enable sv_enableNetEventReassembly in server.cfg.^0');
+    console.warn('^5[txAdmin]^3 延迟事件（Latent events）已被禁用。如果游戏内菜单无法加载，请在 server.cfg 中启用 sv_enableNetEventReassembly。^0');
 }
 const sendRespEvent = (src: number, ...params: unknown[]) => {
     if (useLatentEvents) {

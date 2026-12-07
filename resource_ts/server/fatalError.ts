@@ -4,6 +4,6 @@
  * NOTE: the explicit type is what lets typescript know that the code after a call is unreachable.
  */
 export const fatalError: (reason: string) => never = (reason) => {
-    console.log(`txAdmin resource fatal error: ${reason}`);
+    console.log(`txAdmin 资源致命错误：${reason}`);
     process.exit(999);
 };

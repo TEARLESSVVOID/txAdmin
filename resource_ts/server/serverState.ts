@@ -18,7 +18,7 @@ if (gameConvar === 'rdr3') {
     isFivemGen9 = true;
     gameName = 'fivem';
 } else {
-    fatalError(`unknown gamename convar '${gameConvar}', expected 'gta5', 'rdr3' or 'gta5enhanced'.`);
+    fatalError(`未知的 gamename 启动参数 '${gameConvar}'，应为 'gta5'、'rdr3' 或 'gta5enhanced'。`);
 }
 export const GAME_NAME = gameName;
 export const IS_FIVEM_GEN8 = isFivemGen8;

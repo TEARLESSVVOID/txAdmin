@@ -22,8 +22,8 @@ try {
 
 //Check Node.js version
 if (parseInt(process.versions.node) < 22) {
-    console.log(`txAdmin requires Node.js v22+, but this FXServer is running Node.js v${process.versions.node}.`);
-    console.log('Please update your FXServer artifact to a newer version.');
+    console.log(`txAdmin 需要 Node.js v22 或更高版本，但当前 FXServer 运行的是 Node.js v${process.versions.node}。`);
+    console.log('请将您的 FXServer 服务端版本（artifact）更新到较新的版本。');
     process.exit(999);
 }
 

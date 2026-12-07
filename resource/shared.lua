@@ -48,7 +48,7 @@ if envName == 'fxserver' then
     IS_FIVEM_GEN9 = true
     GAME_NAME = 'fivem'
   else
-    error("Unknown gamename convar: " .. gameConvar)
+    error("未知的 gamename 启动参数：" .. gameConvar)
   end
 else
   GAME_NAME = envName
