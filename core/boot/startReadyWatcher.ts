@@ -97,7 +97,7 @@ const awaitHttp = new Promise((resolve, reject) => {
             clearInterval(interval);
             interval = setInterval(check, 2500);
         } else if (counter > tickLimit) {
-            console.warn('The WebServer is taking too long to start:', {
+            console.warn('WebServer 启动时间过长：', {
                 module: !!txCore.webServer,
                 listening: txCore?.webServer?.isListening,
                 serving: txCore?.webServer?.isServing,
@@ -121,7 +121,7 @@ const awaitMasterPin = new Promise((resolve, reject) => {
             clearInterval(interval);
             interval = setInterval(check, 2500);
         } else if (counter > tickLimit) {
-            console.warn('The AdminStore is taking too long to start:', {
+            console.warn('AdminStore 启动时间过长：', {
                 module: !!txCore.adminStore,
                 admins: txCore?.adminStore?.admins === null ? 'null' : 'not null',
             });
@@ -143,7 +143,7 @@ const awaitDatabase = new Promise((resolve, reject) => {
             clearInterval(interval);
             interval = setInterval(check, 2500);
         } else if (counter > tickLimit) {
-            console.warn('The Database is taking too long to start:', {
+            console.warn('数据库启动时间过长：', {
                 module: !!txCore.database,
                 ready: !!txCore?.database?.isReady,
             });

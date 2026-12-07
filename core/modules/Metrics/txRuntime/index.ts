@@ -95,7 +95,7 @@ export default class TxRuntimeMetrics {
         try {
             this.#publicKey = await jose.importSPKI(statsPublicKeyPem, 'RS256');
         } catch (error) {
-            fatalError.StatsTxRuntime(0, 'Failed to load stats public key.', error);
+            fatalError.StatsTxRuntime(0, '加载统计数据公钥失败。', error);
         }
     }
 
@@ -108,7 +108,7 @@ export default class TxRuntimeMetrics {
             this.#fxServerBootSeconds = false;
         }
         this.#fxServerBootSeconds = seconds;
-        console.verbose.debug(`FXServer booted in ${seconds} seconds.`);
+        console.verbose.debug(`FXServer 启动耗时 ${seconds} 秒。`);
     }
 
 
@@ -121,7 +121,7 @@ export default class TxRuntimeMetrics {
         const match = token && /^(\d+)x[0-9a-wyz]+_(\d+):[0-9a-f]+$/.exec(token);
         if (!match) {
             this.#tmpTelemetryIdentity = undefined;
-            console.verbose.warn('No valid sv_licenseKeyToken, telemetry will not be submitted.');
+            console.verbose.warn('没有有效的 sv_licenseKeyToken，遥测数据将不会提交。');
             return;
         }
         this.#tmpTelemetryIdentity = {
@@ -227,7 +227,7 @@ export default class TxRuntimeMetrics {
     async refreshHbData() {
         //Make sure publicKey is loaded
         if (!this.#publicKey) {
-            console.verbose.warn('Cannot refreshHbData because this.#publicKey is not set.');
+            console.verbose.warn('无法刷新心跳数据，因为尚未设置公钥。');
             return;
         }
 
@@ -239,7 +239,7 @@ export default class TxRuntimeMetrics {
                 .encrypt(this.#publicKey);
             this.currHbData = JSON.stringify({ '$statsVersion': STATS_VERSION, jwe });
         } catch (error) {
-            console.verbose.error('Error while updating stats data.');
+            console.verbose.error('更新统计数据时出错。');
             console.verbose.dir(error);
             this.currHbData = JSON.stringify({ error: (error as Error).message });
         }
@@ -263,10 +263,10 @@ export default class TxRuntimeMetrics {
                 throwHttpErrors: false,
             });
             if (resp.statusCode !== 204) {
-                console.verbose.warn(`Telemetry submission failed with HTTP ${resp.statusCode}: ${resp.body}`);
+                console.verbose.warn(`遥测数据提交失败，HTTP ${resp.statusCode}：${resp.body}`);
             }
         } catch (error) {
-            console.verbose.warn(`Telemetry submission failed: ${(error as Error).message}`);
+            console.verbose.warn(`遥测数据提交失败：${(error as Error).message}`);
         }
     }
 };

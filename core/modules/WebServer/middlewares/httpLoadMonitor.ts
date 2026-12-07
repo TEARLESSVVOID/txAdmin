@@ -33,7 +33,7 @@ const checkHttpLoad = () => {
 
         if (requestsPerMinute > HIGH_LOAD_RPM) {
             isUnderHighLoad = true;
-            console.warn(`txAdmin is under high HTTP load: ~${Math.round(requestsPerMinute / 1000)}k reqs/min.`);
+            console.warn(`txAdmin 正承受高 HTTP 负载：约 ${Math.round(requestsPerMinute / 1000)}k 请求/分钟。`);
         } else {
             isUnderHighLoad = false;
             // console.debug(`${requestsPerMinute.toLocaleString()} rpm`);
@@ -46,10 +46,10 @@ const checkHttpLoad = () => {
         // console.debug(heapPct.toFixed(2) + '% heap');
         if (heapPct > HEAP_PCT_LIMIT) {
             console.majorMultilineError([
-                `Node.js's V8 engine heap is almost full: ${heapPct.toFixed(2)}% (${heapUsed}/${heapLimit})`,
-                `All HTTP requests will be blocked for the next ${REQ_BLOCKER_DURATION} seconds to prevent a crash.`,
-                'Make sure you have a proper firewall setup and/or a reverse proxy with rate limiting.',
-                'You can join https://discord.gg/txAdmin for support.'
+                `Node.js 的 V8 引擎堆内存即将耗尽：${heapPct.toFixed(2)}%（${heapUsed}/${heapLimit}）`,
+                `为防止崩溃，接下来 ${REQ_BLOCKER_DURATION} 秒内所有 HTTP 请求都将被阻止。`,
+                '请确保已正确配置防火墙和/或带速率限制的反向代理。',
+                '如需支持，可加入 https://discord.gg/txAdmin。'
             ]);
             //Resetting counter
             reqCounter = 0;
@@ -58,7 +58,7 @@ const checkHttpLoad = () => {
             acceptRequests = false;
             setTimeout(() => {
                 acceptRequests = true;
-                console.warn('HTTP requests are now allowed again.');
+                console.warn('HTTP 请求现已恢复允许。');
             }, REQ_BLOCKER_DURATION * 1000);
         }
     }

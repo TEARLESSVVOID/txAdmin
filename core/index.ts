@@ -74,12 +74,12 @@ setTimeout(() => {
         const now = Date.now();
         if (now - hdTimer > loopElapsedLimit) {
             const lines = [
-                'Major VPS freeze/lag detected!',
-                'THIS IS NOT AN ERROR CAUSED BY TXADMIN!',
+                '检测到严重的 VPS 卡顿/冻结！',
+                '这不是 txAdmin 引起的错误！',
             ];
             const mem = getProcessMemory();
             if (mem.heapPct > 50) {
-                lines.push(`txAdmin heap: ${Math.round(mem.heapPct)}% (${mem.heapUsed}/${mem.heapLimit}), process RSS: ${mem.rss}`);
+                lines.push(`txAdmin 堆内存：${Math.round(mem.heapPct)}%（${mem.heapUsed}/${mem.heapLimit}），进程 RSS：${mem.rss}`);
             }
             console.majorMultilineError(lines);
         }

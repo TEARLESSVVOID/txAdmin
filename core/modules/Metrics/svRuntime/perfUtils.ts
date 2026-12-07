@@ -118,15 +118,15 @@ export const fetchFxsMemory = async (fxsPid?: number) => {
         return parseFloat((memoryMb).toFixed(2));
     } catch (error) {
         if ((error as any).code = 'ENOENT') {
-            console.error('Failed to get processes tree usage data.');
+            console.error('获取进程树使用情况数据失败。');
             if (!txCore.fxRunner.child?.isAlive) {
-                console.error('The server process is not running.');
+                console.error('服务器进程未在运行。');
             } if (txEnv.isWindows) {
-                console.error('This is probably because the `wmic` command is not available in your system.');
-                console.error('If you are on Windows 11 or Windows Server 2025, you can enable it in the "Windows Features" settings.');
+                console.error('这可能是因为您的系统中没有 `wmic` 命令。');
+                console.error('如果您使用的是 Windows 11 或 Windows Server 2025，可以在“Windows 功能”设置中启用它。');
             } else {
-                console.error('This is probably because the `ps` command is not available in your system.');
-                console.error('This command is part of the `procps` package in most Linux distributions.');
+                console.error('这可能是因为您的系统中没有 `ps` 命令。');
+                console.error('在大多数 Linux 发行版中，该命令属于 `procps` 软件包。');
             }
             return;
         } else {

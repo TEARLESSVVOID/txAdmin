@@ -261,7 +261,7 @@ export default class FxRunner {
                 respawnDelay.ms,
                 { units: ['m', 's', 'ms'] }
             );
-            return `A restart is already in progress, with a delay of ${durationStr}.`;
+            return `已有一次重启正在进行中，延迟为 ${durationStr}。`;
         }
 
         try {
@@ -272,7 +272,7 @@ export default class FxRunner {
             //Give time for the OS to release the ports
 
             if (respawnDelay.isBackoff) {
-                console.warn(`Restarting the fxserver with backoff delay of ${respawnDelay.ms}ms`);
+                console.warn(`FXServer 正在以 ${respawnDelay.ms}ms 的退避延迟重启。`);
             }
             this.isAwaitingRestartSpawnDelay = true;
             await sleep(respawnDelay.ms);
@@ -281,7 +281,7 @@ export default class FxRunner {
             //Start server again :)
             return await this.spawnServer();
         } catch (error) {
-            const errMsg = `Couldn't restart the server.`;
+            const errMsg = `无法重启服务器。`;
             console.error(errMsg);
             console.verbose.dir(error);
             return errMsg;

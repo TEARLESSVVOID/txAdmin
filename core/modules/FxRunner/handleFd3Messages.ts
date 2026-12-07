@@ -105,11 +105,11 @@ const handleFd3Messages = (mutex: string, trace: StructuredTraceType) => {
         setTimeout(() => {
             const thread = data?.thread ?? 'UNKNOWN';
             if(!data?.stack || data.stack.trim() === 'root'){
-                console.error(`Detected server thread ${thread} hung without a stack trace.`);
+                console.error(`检测到服务器线程 ${thread} 卡死，但没有堆栈信息。`);
             } else {
-                console.error(`Detected server thread ${thread} hung with stack:`);
+                console.error(`检测到服务器线程 ${thread} 卡死，堆栈如下：`);
                 console.error(`- ${data.stack}`);
-                console.error('Please check the resource above to prevent server restarts.');
+                console.error('请检查上方列出的资源，以避免服务器重启。');
             }
         }, 250);
         return;

@@ -43,7 +43,7 @@ export default async () => {
             usage: Math.round((used / total) * 100),
         };
     } catch (error) {
-        console.verbose.error('Failed to get memory usage.');
+        console.verbose.error('获取内存使用情况失败。');
         console.verbose.dir(error);
     }
 
@@ -52,7 +52,7 @@ export default async () => {
         const loads = await si.currentLoad();
         out.cpu.usage = Math.round(loads.currentLoad);
     } catch (error) {
-        console.verbose.error('Failed to get CPU usage.');
+        console.verbose.error('获取 CPU 使用情况失败。');
         console.verbose.dir(error);
     }
 

@@ -52,7 +52,7 @@ export default class SvRuntimeMetrics {
         //Cron functions
         setInterval(() => {
             this.collectStats().catch((error) => {
-                console.verbose.warn('Error while collecting server stats.');
+                console.verbose.warn('收集服务器统计数据时出错。');
                 console.verbose.dir(error);
             });
         }, 60 * 1000);
@@ -133,7 +133,7 @@ export default class SvRuntimeMetrics {
     public logServerNodeMemory(payload: SvRtNodeMemoryType) {
         const validation = SvRtNodeMemorySchema.safeParse(payload);
         if (!validation.success) {
-            console.verbose.warn('Invalid LogNodeHeapEvent payload:');
+            console.verbose.warn('无效的 LogNodeHeapEvent 数据：');
             console.verbose.dir(validation.error.errors);
             return;
         }
@@ -199,17 +199,17 @@ export default class SvRuntimeMetrics {
             perfMetrics.svNetwork.count < PERF_DATA_MIN_TICKS ||
             perfMetrics.svSync.count < PERF_DATA_MIN_TICKS
         ) {
-            console.verbose.warn('Not enough ticks to log. Skipping this collection.');
+            console.verbose.warn('tick 数量不足以记录，跳过本次采集。');
             return;
         }
 
         //Check if first collection, boundaries changed
         if (!this.lastPerfBoundaries) {
-            console.verbose.debug('First perf collection.');
+            console.verbose.debug('首次性能采集。');
             this.lastPerfBoundaries = perfBoundaries;
             this.resetPerfState();
         } else if (JSON.stringify(perfBoundaries) !== JSON.stringify(this.lastPerfBoundaries)) {
-            console.warn('Performance boundaries changed. Resetting history.');
+            console.warn('性能统计边界已变化，正在重置历史数据。');
             this.statsLog = [];
             this.lastPerfBoundaries = perfBoundaries;
             this.resetPerfState();
@@ -217,10 +217,10 @@ export default class SvRuntimeMetrics {
 
         //Checking if the counter (somehow) reset
         if (this.lastRawPerfData && didPerfReset(perfMetrics, this.lastRawPerfData)) {
-            console.warn('Performance counter reset. Resetting lastPerfCounts/lastPerfSaved.');
+            console.warn('性能计数器已重置，正在重置 lastPerfCounts/lastPerfSaved。');
             this.resetPerfState();
         } else if (this.lastRawPerfSaved && didPerfReset(perfMetrics, this.lastRawPerfSaved.data)) {
-            console.warn('Performance counter reset. Resetting lastPerfSaved.');
+            console.warn('性能计数器已重置，正在重置 lastPerfSaved。');
             this.lastRawPerfSaved = undefined;
         }
 
@@ -284,19 +284,19 @@ export default class SvRuntimeMetrics {
             this.lastPerfBoundaries = statsData.lastPerfBoundaries;
             this.statsLog = statsData.log;
             this.resetPerfState();
-            console.verbose.ok(`Loaded ${this.statsLog.length} performance snapshots from cache`);
+            console.verbose.ok(`已从缓存加载 ${this.statsLog.length} 条性能快照`);
             await optimizeSvRuntimeLog(this.statsLog);
         } catch (error) {
             if ((error as any)?.code === 'ENOENT') {
-                console.verbose.debug(`${LOG_DATA_FILE_NAME} not found, starting with empty stats.`);
+                console.verbose.debug(`未找到 ${LOG_DATA_FILE_NAME}，将从空统计数据开始。`);
                 return;
             }
             if (error instanceof ZodError) {
-                console.warn(`Failed to load ${LOG_DATA_FILE_NAME} due to invalid data.`);
+                console.warn(`由于数据无效，加载 ${LOG_DATA_FILE_NAME} 失败。`);
             } else {
-                console.warn(`Failed to load ${LOG_DATA_FILE_NAME} with message: ${(error as Error).message}`);
+                console.warn(`加载 ${LOG_DATA_FILE_NAME} 失败：${(error as Error).message}`);
             }
-            console.warn('Since this is not a critical file, it will be reset.');
+            console.warn('由于此文件并非关键文件，它将被重置。');
         }
     }
 
@@ -314,7 +314,7 @@ export default class SvRuntimeMetrics {
             };
             await fsp.writeFile(this.logFilePath, JSON.stringify(savePerfData));
         } catch (error) {
-            console.warn(`Failed to save ${LOG_DATA_FILE_NAME} with message: ${(error as Error).message}`);
+            console.warn(`保存 ${LOG_DATA_FILE_NAME} 失败：${(error as Error).message}`);
         }
     }
 

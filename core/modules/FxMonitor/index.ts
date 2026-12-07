@@ -178,7 +178,7 @@ export default class FxMonitor {
 
         //Prepare reason
         if (!result.reason) {
-            console.error('Missing reason in status update.');
+            console.error('状态更新中缺少原因。');
             return;
         }
         const styledIssues = cleanIssues.map((i) => chalk.dim('- ' + i));
@@ -211,7 +211,7 @@ export default class FxMonitor {
                 console.error(line);
             }
             if (this.lastHealthCheckError) {
-                console.verbose.debug('Last HealthCheck error debug data:');
+                console.verbose.debug('上次健康检查错误的调试数据：');
                 console.verbose.dir(this.lastHealthCheckError.debugData);
                 console.verbose.debug('-'.repeat(40));
             }
@@ -254,7 +254,7 @@ export default class FxMonitor {
 
         //Check if process was frozen
         if (this.swLastStatusUpdate.isOver(10)) {
-            console.error(`txAdmin was frozen for ${this.swLastStatusUpdate.elapsed - 1} seconds for unknown reason (random issue, VPS Lag, DDoS, etc).`);
+            console.error(`txAdmin 因未知原因（随机问题、VPS 卡顿、DDoS 等）冻结了 ${this.swLastStatusUpdate.elapsed - 1} 秒。`);
             this.swLastStatusUpdate.restart();
             return {
                 action: 'SKIP',

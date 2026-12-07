@@ -15,7 +15,7 @@ import sourceMapSupport from 'source-map-support';
 const headBufferLimit = 8 * 1024; //4kb
 const bodyBufferLimit = 64 * 1024; //64kb
 const bodyTrimSliceSize = 8 * 1024;
-const BUFFER_CUT_WARNING = chalk.bgRgb(255, 69, 0)('[!] The log body was sliced to prevent memory exhaustion. [!]');
+const BUFFER_CUT_WARNING = chalk.bgRgb(255, 69, 0)('[!] 为防止内存耗尽，日志正文已被截断。 [!]');
 const DEBUG_COLOR = chalk.bgHex('#FF45FF');
 let headBuffer = '';
 let bodyBuffer = '';
